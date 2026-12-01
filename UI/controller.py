@@ -14,7 +14,22 @@ class Controller:
         self._mese = 0
 
     def handle_umidita_media(self, e):
-        pass
+        self._view.lst_result.controls.clear()
+        statistiche = self._model.get_media_umidita(self._mese)
+
+        self._view.lst_result.controls.append(
+            ft.TextField("l'umidità media nel mese selezionato è: ")
+        )
+        self._view.lst_result.controls.append(
+            ft.TextField(f"Genova: {statistiche[0]:.3f}")
+        )
+        self._view.lst_result.controls.append(
+            ft.TextField(f"Milano: {statistiche[1]:.3f}")
+        )
+        self._view.lst_result.controls.append(
+            ft.TextField(f"Torino: {statistiche[2]:.3f}")
+        )
+        self._view.update_page()
 
 
 
